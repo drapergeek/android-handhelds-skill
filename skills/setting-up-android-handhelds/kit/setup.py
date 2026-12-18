@@ -40,7 +40,8 @@ def resolve(name, app):
     if "local" in app:
         hits = sorted((ROOT / "apks").glob(app["local"]))
         if not hits:
-            sys.exit(f"{name}: put {app['local']} in apks/")
+            print(f"  !! {name}: skipped, put {app['local']} in apks/")
+            return None, None
         return hits[-1], hits[-1].name
     if "gh" in app:
         rels = json.loads(get(f"https://api.github.com/repos/{app['gh']}/releases?per_page=10"))
@@ -62,7 +63,7 @@ def resolve(name, app):
 
 def fetch(name, app):
     src, ver = resolve(name, app)
-    if isinstance(src, Path):
+    if src is None or isinstance(src, Path):
         return src
     dest = CACHE / f"{name}-{re.sub(r'[^A-Za-z0-9._-]', '_', ver)}.apk"
     if not dest.exists():
@@ -314,7 +315,7 @@ def main():
         sys.exit(f"devices/{a.device}.toml: replace SDCARD-ID with the SD card id (adb shell ls /storage)")
 
     print(f"{a.device}: {len(apps)} apps")
-    apks = {n: fetch(n, x) for n, x in apps.items()} if a.only in (None, "fetch", "apps") else {}
+    apks = {n: p for n, x in apps.items() if (p := fetch(n, x))} if a.only in (None, "fetch", "apps") else {}
     if a.only == "fetch":
         return
     state_file = CACHE / f"installed-{a.device}.json"

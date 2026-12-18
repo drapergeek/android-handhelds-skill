@@ -1,6 +1,9 @@
 {
   "name": "android-handhelds",
-  "owner": { "name": "drapergeek" },
+  "description": "Claude Code skill for setting up Android gaming handhelds over adb.",
+  "owner": {
+    "name": "drapergeek"
+  },
   "plugins": [
     {
       "name": "android-handhelds",
