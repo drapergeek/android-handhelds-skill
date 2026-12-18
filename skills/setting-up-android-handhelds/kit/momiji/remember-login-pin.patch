@@ -1,0 +1,115 @@
+diff --git a/android/app/src/main/java/com/metallic/chiaki/common/Preferences.kt b/android/app/src/main/java/com/metallic/chiaki/common/Preferences.kt
+index 45a20a91..4eb091af 100644
+--- a/android/app/src/main/java/com/metallic/chiaki/common/Preferences.kt
++++ b/android/app/src/main/java/com/metallic/chiaki/common/Preferences.kt
+@@ -200,6 +200,11 @@ class Preferences(context: Context)
+ 		set(value) { sharedPreferences.edit().putInt(sharpnessIntensityKey, (value * 100f).toInt()).apply() }
+ 
+ 
++	private fun loginPinKey(registKey: ByteArray) = "login_pin_" + registKey.joinToString("") { "%02x".format(it) }
++	fun loginPin(registKey: ByteArray): String? = sharedPreferences.getString(loginPinKey(registKey), null)
++	fun setLoginPin(registKey: ByteArray, pin: String?) =
++		sharedPreferences.edit().apply { if(pin == null) remove(loginPinKey(registKey)) else putString(loginPinKey(registKey), pin) }.apply()
++
+ 	val resolutionKey get() = resources.getString(R.string.preferences_resolution_key)
+ 	var resolution
+ 		get() = sharedPreferences.getString(resolutionKey, resolutionDefault.value)?.let { value ->
+diff --git a/android/app/src/main/java/com/metallic/chiaki/stream/StreamActivity.kt b/android/app/src/main/java/com/metallic/chiaki/stream/StreamActivity.kt
+index e1620f62..0914e9dd 100644
+--- a/android/app/src/main/java/com/metallic/chiaki/stream/StreamActivity.kt
++++ b/android/app/src/main/java/com/metallic/chiaki/stream/StreamActivity.kt
+@@ -22,6 +22,7 @@ import android.text.style.RelativeSizeSpan
+ import android.util.Log
+ import android.util.Rational
+ import android.view.*
++import android.widget.CheckBox
+ import android.widget.EditText
+ import androidx.appcompat.app.AlertDialog
+ import androidx.annotation.RequiresApi
+@@ -1138,12 +1139,25 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
+ 
+ 			is StreamStateLoginPinRequest ->
+ 			{
+-				if(dialogContents != PinRequestDialog)
++				val registKey = viewModel.session.connectInfo.registKey
++				val savedPin = viewModel.preferences.loginPin(registKey)
++				if(state.pinIncorrect && savedPin != null)
++					viewModel.preferences.setLoginPin(registKey, null)
++				if(!state.pinIncorrect && savedPin != null)
++				{
++					if(viewModel.savedLoginPinSent !== state)
++					{
++						viewModel.savedLoginPinSent = state
++						viewModel.session.setLoginPin(savedPin)
++					}
++				}
++				else if(dialogContents != PinRequestDialog)
+ 				{
+ 					dialog?.dismiss()
+ 
+ 					val view = layoutInflater.inflate(R.layout.dialog_login_pin, null)
+ 					val pinEditText = view.findViewById<EditText>(R.id.pinEditText)
++					val rememberCheckBox = view.findViewById<CheckBox>(R.id.rememberPinCheckBox)
+ 
+ 					val dialog = MaterialAlertDialogBuilder(this)
+ 						.setMessage(
+@@ -1154,7 +1168,9 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
+ 						.setView(view)
+ 						.setPositiveButton(R.string.action_login_pin_connect) { _, _ ->
+ 							dialog = null
+-							viewModel.session.setLoginPin(pinEditText.text.toString())
++							val pin = pinEditText.text.toString()
++							viewModel.preferences.setLoginPin(registKey, if(rememberCheckBox.isChecked) pin else null)
++							viewModel.session.setLoginPin(pin)
+ 						}
+ 						.setOnCancelListener {
+ 							dialog = null
+diff --git a/android/app/src/main/java/com/metallic/chiaki/stream/StreamViewModel.kt b/android/app/src/main/java/com/metallic/chiaki/stream/StreamViewModel.kt
+index 7e34e91b..be7f33cd 100644
+--- a/android/app/src/main/java/com/metallic/chiaki/stream/StreamViewModel.kt
++++ b/android/app/src/main/java/com/metallic/chiaki/stream/StreamViewModel.kt
+@@ -10,6 +10,7 @@ import com.metallic.chiaki.session.StreamSession
+ import com.metallic.chiaki.common.Preferences
+ import com.metallic.chiaki.lib.*
+ import com.metallic.chiaki.session.StreamInput
++import com.metallic.chiaki.session.StreamStateLoginPinRequest
+ 
+ class StreamViewModel(val application: Application, val connectInfo: ConnectInfo): ViewModel()
+ {
+@@ -19,6 +20,8 @@ class StreamViewModel(val application: Application, val connectInfo: ConnectInfo
+ 	val input = StreamInput(application, preferences)
+ 	val session = StreamSession(connectInfo, logManager, preferences.logVerbose, input)
+ 
++	var savedLoginPinSent: StreamStateLoginPinRequest? = null
++
+ 	private var controllerConnected = false
+ 	// Turned on explicitly while a controller is connected, only for this stream
+ 	private var onScreenControlsWithController = false
+diff --git a/android/app/src/main/res/layout/dialog_login_pin.xml b/android/app/src/main/res/layout/dialog_login_pin.xml
+index 2dfff05e..58319808 100644
+--- a/android/app/src/main/res/layout/dialog_login_pin.xml
++++ b/android/app/src/main/res/layout/dialog_login_pin.xml
+@@ -12,4 +12,10 @@
+         android:inputType="numberPassword"
+         android:singleLine="false" />
+ 
++    <com.google.android.material.checkbox.MaterialCheckBox
++        android:id="@+id/rememberPinCheckBox"
++        android:layout_width="wrap_content"
++        android:layout_height="wrap_content"
++        android:text="@string/login_pin_remember" />
++
+ </LinearLayout>
+\ No newline at end of file
+diff --git a/android/app/src/main/res/values/strings.xml b/android/app/src/main/res/values/strings.xml
+index cfff2e60..f06e6319 100644
+--- a/android/app/src/main/res/values/strings.xml
++++ b/android/app/src/main/res/values/strings.xml
+@@ -46,6 +46,7 @@
+     </string-array>
+     <string name="stream_menu_hint">Press L1 + R1 + Options + Create together to open the menu</string>
+     <string name="action_login_pin_connect">Connect</string>
++    <string name="login_pin_remember">Remember PIN on this device</string>
+     <string name="action_settings">Settings</string>
+     <string name="action_discover">Search for consoles automatically</string>
+     <string name="action_discover_short">Search my network</string>

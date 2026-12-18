@@ -1,0 +1,234 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Cheat Codes</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: letter; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+:root {
+  --bg: #ffffff; --panel: #ffffff; --line: #d6d2ee;
+  --cyan: #0091b3; --pink: #e0137a; --lime: #3a9200; --gold: #d48f00; --violet: #6a3cf0;
+  --text: #15122b; --dim: #5d5880;
+}
+html, body { background: var(--bg); color: var(--text); font-family: "Chakra Petch", sans-serif; font-size: 10.5pt; }
+.page {
+  width: 8.5in; height: 11in; overflow: hidden; break-after: page;
+  padding: 0.38in 0.42in;
+  background: radial-gradient(circle, #e4e1f5 1px, transparent 1.3px) 0 0 / 14px 14px, var(--bg);
+  position: relative;
+}
+header { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid var(--pink); padding-bottom: 10px; margin-bottom: 12px; box-shadow: 0 3px 0 var(--cyan); }
+h1 { font-family: "Press Start 2P", monospace; font-size: 25pt; line-height: 1.15; letter-spacing: 1px;
+  background: linear-gradient(90deg, var(--cyan), var(--violet) 50%, var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(3px 3px 0 #15122b); }
+.sub { font-family: "Press Start 2P", monospace; font-size: 7pt; color: var(--lime); margin-top: 8px; letter-spacing: 1px; }
+.coin { text-align: right; font-family: "Press Start 2P", monospace; font-size: 7pt; line-height: 1.9; color: var(--dim); }
+.coin b { color: var(--gold); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.card { background: var(--panel); border: 2px solid var(--line); box-shadow: 4px 4px 0 var(--line); border-radius: 10px; padding: 10px 12px 9px; position: relative; }
+.card.wide { grid-column: 1 / -1; }
+.list { margin: 2px 0 0 16px; font-weight: 600; line-height: 1.55; }
+.list li::marker { color: var(--c); }
+.list small { color: var(--dim); font-weight: 500; }
+.card::before { content: ""; position: absolute; inset: -2px auto -2px -2px; width: 6px; border-radius: 10px 0 0 10px; background: var(--c); }
+.card h2 { font-family: "Press Start 2P", monospace; font-size: 9.5pt; color: var(--c); margin-bottom: 3px; letter-spacing: .5px; }
+.card .for { font-size: 8.5pt; color: var(--dim); margin-bottom: 7px; font-weight: 600; }
+.row { display: flex; align-items: center; gap: 8px; padding: 3.5px 0; border-top: 1px dashed var(--line); }
+.row:first-of-type { border-top: 0; }
+.keys { flex: 0 0 auto; display: flex; align-items: center; gap: 3px; min-width: 41%; }
+.does { flex: 1; font-weight: 600; line-height: 1.2; }
+.does small { display: block; color: var(--dim); font-weight: 500; font-size: 8.5pt; }
+.k { display: inline-block; font-family: "Press Start 2P", monospace; font-size: 6.6pt; padding: 4px 6px 3px; border-radius: 5px; background: #fff; color: #15122b; border: 1.5px solid var(--c); box-shadow: 0 2px 0 var(--c); white-space: nowrap; }
+.k.hold { background: var(--c); color: #fff; border-color: #15122b; }
+.plus { color: var(--dim); font-weight: 700; font-size: 9pt; }
+.big .row { padding: 5px 0; }
+.big .does { font-size: 11.5pt; }
+.big .k { font-size: 7.6pt; padding: 5px 7px 4px; }
+.tag { font-family: "Press Start 2P", monospace; font-size: 5.6pt; color: #fff; background: var(--c); border-radius: 3px; padding: 2px 4px 1px; margin-left: 5px; vertical-align: 2px; }
+.tip { margin-top: 7px; padding: 6px 8px; border-radius: 6px; background: #fff6dc; border: 1.5px solid var(--gold); font-size: 8.8pt; color: #5a3d00; font-weight: 600; }
+.tip b { color: var(--gold); }
+.emus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 12px; font-size: 9pt; font-weight: 600; margin-top: 4px; }
+.emus span { color: var(--dim); font-weight: 500; }
+footer { position: absolute; left: .42in; right: .42in; bottom: .3in; display: flex; justify-content: space-between; font-family: "Press Start 2P", monospace; font-size: 6pt; color: var(--dim); }
+footer .blink { color: var(--pink); }
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div>
+    <h1>CHEAT CODES</h1>
+    <div class="sub">RETROID POCKET 5</div>
+  </div>
+  <div class="coin">INSERT COIN<br><b>&#9733; 1P READY &#9733;</b><br>HI-SCORE 999999</div>
+</header>
+
+<div class="grid">
+
+  <section class="card wide big" style="--c: var(--cyan)">
+    <h2>&#9654; RETRO GAMES</h2>
+    <div class="for">Game Boy &middot; GBA &middot; NES &middot; SNES &middot; Genesis &middot; N64 &middot; PlayStation &middot; TurboGrafx &middot; Arcade &mdash; hold SELECT, then tap the other button</div>
+    <div class="grid" style="gap:0 18px">
+      <div>
+        <div class="row"><div class="keys"><span class="k hold">SELECT</span><span class="plus">+</span><span class="k">R1</span></div><div class="does">Save state<small>snapshot right now</small></div></div>
+        <div class="row"><div class="keys"><span class="k hold">SELECT</span><span class="plus">+</span><span class="k">L1</span></div><div class="does">Load state<small>jump back to your snapshot</small></div></div>
+        <div class="row"><div class="keys"><span class="k hold">SELECT</span><span class="plus">+</span><span class="k">&#9664;</span><span class="k">&#9654;</span></div><div class="does">Change save slot<small>keep more than one snapshot</small></div></div>
+      </div>
+      <div>
+        <div class="row"><div class="keys"><span class="k hold">SELECT</span><span class="plus">+</span><span class="k">L2</span></div><div class="does">Screenshot</div></div>
+        <div class="row"><div class="keys"><span class="k hold">SELECT</span><span class="plus">+</span><span class="k">R2</span></div><div class="does">Fast forward<small>on / off</small></div></div>
+        <div class="row"><div class="keys"><span class="k hold">SELECT</span><span class="plus">+</span><span class="k">START</span></div><div class="does">Quit game<small>press twice</small></div></div>
+      </div>
+    </div>
+    <div class="row" style="border-top:1px dashed var(--line); margin-top:2px"><div class="keys"><span class="k">L3</span><span class="plus">+</span><span class="k">R3</span><span style="font-size:8pt;color:var(--dim);margin-left:4px">click both sticks</span></div><div class="does">RetroArch menu<small>Quick Menu &rarr; <b style="color:var(--text)">Undo Load State</b> if you loaded by accident &middot; cheats &middot; settings</small></div></div>
+    <div class="tip"><b>AUTO-SAVE:</b> quitting saves your spot, and the game picks up right there next time. Snapshots are extra.</div>
+  </section>
+
+  <section class="card" style="--c: var(--pink)">
+    <h2>&#9654; BIG CONSOLES</h2>
+    <div class="for">Their own apps &mdash; one button does it all</div>
+    <div class="row"><div class="keys"><span class="k hold">BACK &#9665;</span></div><div class="does">Pause menu<small>save state &middot; load state &middot; quit</small></div></div>
+    <div class="emus">
+      <div>GameCube <span>Dolphin</span></div>
+      <div>PS2 <span>ARMSX2</span></div>
+      <div>PSP <span>PPSSPP</span></div>
+      <div>Dreamcast <span>Flycast</span></div>
+      <div>DS <span>melonDS</span></div>
+      <div>3DS <span>Citra</span></div>
+    </div>
+  </section>
+
+  <section class="card" style="--c: var(--lime)">
+    <h2>&#9654; GAME LIBRARY</h2>
+    <div class="for">ES-DE, the list of all your games</div>
+    <div class="row"><div class="keys"><span class="k">START</span></div><div class="does">Main menu</div></div>
+    <div class="row"><div class="keys"><span class="k">SELECT</span></div><div class="does">Sort &amp; filter this list</div></div>
+    <div class="row"><div class="keys"><span class="k">Y</span></div><div class="does">Add / remove favorite &#9733;</div></div>
+    <div class="row"><div class="keys"><span class="k">B</span></div><div class="does">Go back</div></div>
+  </section>
+
+  <section class="card" style="--c: var(--violet)">
+    <h2>&#9654; PC STREAM</h2>
+    <div class="for">Moonlight &rarr; Steam on the gaming PC</div>
+    <div class="row"><div class="keys"><span class="k hold">HOLD SELECT</span><span style="font-size:8pt;color:var(--dim);margin-left:4px">1 sec</span></div><div class="does">Steam button<small>opens the Steam menu</small></div></div>
+    <div class="row"><div class="keys"><span class="k hold">START</span><span class="plus">+</span><span class="k hold">SELECT</span><span class="plus">+</span><span class="k">L1</span><span class="plus">+</span><span class="k">R1</span></div><div class="does">End stream</div></div>
+    <div class="tip"><b>BLACK SCREEN?</b> Happens after switching Steam users. End the stream, then connect again.</div>
+  </section>
+
+  <section class="card" style="--c: var(--gold)">
+    <h2>&#9654; PS5 STREAM</h2>
+    <div class="for">Chiaki &rarr; Remote Play from the PlayStation 5</div>
+    <div class="row"><div class="keys"><span class="k">SWIPE EDGE</span></div><div class="does">Stream options<small>touch controls &middot; screen size</small></div></div>
+    <div class="row"><div class="keys"><span class="k">BACK &#9665;</span></div><div class="does">Leave the stream</div></div>
+    <div class="row"><div class="keys"><span class="k">SELECT</span><span class="k">START</span></div><div class="does">Share &middot; Options</div></div>
+  </section>
+
+  <section class="card wide" style="--c: var(--cyan)">
+    <h2>&#9654; ANYWHERE</h2>
+    <div class="grid" style="gap:0 18px; margin-top:4px">
+      <div>
+        <div class="row"><div class="keys"><span class="k hold">POWER</span><span class="plus">+</span><span class="k">VOL &minus;</span></div><div class="does">Screenshot of anything<small>saves to Photos / Pictures</small></div></div>
+        <div class="row"><div class="keys"><span class="k">HOME</span></div><div class="does">Back to the home screen<small>the game keeps running in the background</small></div></div>
+      </div>
+      <div>
+        <div class="row"><div class="keys"><span class="k">Y</span><span style="font-size:8pt;color:var(--dim);margin-left:4px">on a tile</span></div><div class="does">Edit a home-screen tile<small>name &middot; icon &middot; artwork</small></div></div>
+        <div class="row"><div class="keys"><span class="k">A</span> / <span class="k">B</span></div><div class="does">Which button is which<small>Retroid style: A on the right, B at the bottom. You can switch to Xbox style in Handheld settings; the hotkeys above don&rsquo;t use A/B/X/Y, so they still work.</small></div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer><span>&#9632; &#9632; &#9632; GAME ON</span><span class="blink">FLIP OVER FOR TINKER ZONE &#9654;</span><span>HOME ARCADE &middot; 2026</span></footer>
+</div>
+
+<div class="page">
+<header>
+  <div>
+    <h1>TINKER ZONE</h1>
+    <div class="sub">ANDROID MOVES &middot; SECRET MENUS &middot; HOUSE RULES</div>
+  </div>
+  <div class="coin">LEVEL 2<br><b>&#9733; UNLOCKED &#9733;</b><br>NERDS ONLY</div>
+</header>
+
+<div class="grid">
+
+  <section class="card wide big" style="--c: var(--cyan)">
+    <h2>&#9654; ANDROID MOVES</h2>
+    <div class="for">Swipe from the edge of the screen</div>
+    <div class="grid" style="gap:0 18px">
+      <div>
+        <div class="row"><div class="keys"><span class="k">&#8596; SWIPE IN</span></div><div class="does">Back<small>from the left or right edge</small></div></div>
+        <div class="row"><div class="keys"><span class="k">&#8593; SWIPE UP</span></div><div class="does">Home<small>from the bottom; the game keeps running</small></div></div>
+        <div class="row"><div class="keys"><span class="k hold">&#8593; SWIPE + HOLD</span></div><div class="does">Switch apps<small>from the bottom; tap one to jump back in</small></div></div>
+      </div>
+      <div>
+        <div class="row"><div class="keys"><span class="k">&#8595; SWIPE DOWN &times;2</span></div><div class="does">Quick settings<small>from the top: brightness &middot; Wi-Fi &middot; volume</small></div></div>
+        <div class="row"><div class="keys"><span class="k hold">HOLD A TILE</span></div><div class="does">Full settings<small>for that quick-settings tile</small></div></div>
+        <div class="row"><div class="keys"><span class="k">&#8593; SWIPE UP</span></div><div class="does">All your apps<small>on the home screen</small></div></div>
+      </div>
+    </div>
+    <div class="tip"><b>IN A GAME:</b> the first swipe only brings the bars back. Swipe again to actually do it.</div>
+  </section>
+
+  <section class="card" style="--c: var(--pink)">
+    <h2>&#9654; SECRET MENUS</h2>
+    <div class="for">RetroArch: click <b>L3 + R3</b>, then Quick Menu</div>
+    <ul class="list">
+      <li>Shaders <small>&mdash; make it look like an old TV</small></li>
+      <li>Controls <small>&mdash; move buttons around for this game</small></li>
+      <li>Core Options <small>&mdash; settings for this console</small></li>
+      <li>Cheats <small>&mdash; if the game has some</small></li>
+    </ul>
+    <div class="tip"><b>HEADS UP:</b> most changes reset when you quit, unless you pick a Save option in that menu.</div>
+  </section>
+
+  <section class="card" style="--c: var(--lime)">
+    <h2>&#9654; DEVICE SETTINGS</h2>
+    <div class="for">Settings &rarr; Handheld settings</div>
+    <ul class="list">
+      <li>Fan speed <small>&mdash; quiet or cool</small></li>
+      <li>A / B layout <small>&mdash; Retroid or Xbox style</small></li>
+    </ul>
+    <div class="for" style="margin-top:8px">Settings &rarr; Display</div>
+    <ul class="list">
+      <li>Brightness &middot; screen timeout <small>&mdash; battery saver</small></li>
+    </ul>
+  </section>
+
+  <section class="card" style="--c: var(--violet)">
+    <h2>&#9654; GO FOR IT</h2>
+    <div class="for">Change these as much as you like</div>
+    <ul class="list">
+      <li>Shaders, button remaps, cheats</li>
+      <li>Home-screen tiles and artwork</li>
+      <li>Favorites and sorting in ES-DE</li>
+      <li>Brightness, sounds, wallpaper</li>
+    </ul>
+  </section>
+
+  <section class="card" style="--c: var(--gold)">
+    <h2>&#9654; ASK FIRST</h2>
+    <div class="for">These can lose your games or saves</div>
+    <ul class="list">
+      <li>Uninstalling any app</li>
+      <li>Deleting files or folders</li>
+      <li>Installing new apps</li>
+      <li>Signing in to accounts</li>
+      <li>Reset / factory reset</li>
+    </ul>
+  </section>
+
+  <section class="card wide" style="--c: var(--cyan)">
+    <h2>&#9654; BROKE SOMETHING?</h2>
+    <div class="for" style="font-size:10pt;margin-bottom:2px">No panic. a grown-up can put the whole setup back. Just tell them what you changed, so they know where to look.</div>
+  </section>
+
+</div>
+
+<footer><span>&#9632; &#9632; &#9632; LEVEL 2</span><span class="blink">KEEP TINKERING &#9654;</span><span>HOME ARCADE &middot; 2026</span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "android-handhelds",
+  "description": "Set up Android gaming handhelds over adb: emulators, console-style home screen, RetroArch hotkeys, ES-DE, Moonlight/Sunshine and PS5 Remote Play, printable cheat sheet.",
+  "version": "1.0.0",
+  "author": { "name": "drapergeek" },
+  "repository": "https://github.com/drapergeek/android-handhelds-skill",
+  "license": "MIT"
+}

@@ -1,0 +1,124 @@
+# Every app the setup installs. Nothing comes from the Play Store.
+#
+# source kinds:
+#   gh      = GitHub release asset matching `asset` (regex); `pre = true` allows prereleases
+#   fdroid  = F-Droid's suggested build
+#   url     = direct URL ({ver} filled from `latest`)
+#   local   = file in apks/ (gitignored; paid or not redistributable)
+#
+# A device gets the apps named in its `apps = [...]` list (devices/<name>.toml).
+
+[obtainium]
+pkg = "dev.imranr.obtainium.fdroid"
+gh = "ImranR98/Obtainium"
+asset = "app-arm64-v8a-fdroid-release\\.apk$"
+
+[lawnchair]
+pkg = "app.lawnchair"
+gh = "LawnchairLauncher/lawnchair"
+asset = "^Lawnchair\\.[0-9].*\\.apk$"
+pre = true                      # only betas are published
+
+[cocoon]
+pkg = "rip.moth.cocoonshell"
+gh = "KansoMirai/CocoonFE"
+asset = "\\.apk$"
+appops = ["MANAGE_EXTERNAL_STORAGE", "REQUEST_INSTALL_PACKAGES", "GET_USAGE_STATS"]
+
+[esde]
+pkg = "org.es_de.frontend"
+local = "ES-DE_*.apk"
+
+[argosy]
+pkg = "com.nendo.argosy"
+esde = ["androidapps", "Argosy (RomM)"]
+gh = "rommapp/argosy-launcher"
+asset = "arm64\\.apk$"
+
+[retroarch]
+pkg = "com.retroarch.aarch64"
+esde = ["emulators", "RetroArch"]
+url = "https://buildbot.libretro.com/stable/{ver}/android/RetroArch_aarch64.apk"
+latest = "retroarch"
+
+[duckstation]
+pkg = "com.github.stenzek.duckstation"
+esde = ["emulators", "DuckStation"]
+url = "https://downloads.duckstation.org/android-testing/{ver}"
+latest = "duckstation"
+
+[dolphin]
+pkg = "org.dolphinemu.dolphinemu"
+esde = ["emulators", "Dolphin"]
+url = "{ver}"
+latest = "dolphin"
+
+[armsx2]
+pkg = "com.armsx2"
+esde = ["emulators", "ARMSX2"]
+gh = "ARMSX2/ARMSX2"
+asset = "-a13-.*\\.apk$"        # Android 13 build; change for other Android versions
+
+[ppsspp]
+pkg = "org.ppsspp.ppsspp"
+esde = ["emulators", "PPSSPP"]
+url = "https://www.ppsspp.org{ver}"
+latest = "ppsspp"
+
+[melonds]
+pkg = "me.magnum.melonds"
+esde = ["emulators", "melonDS"]
+gh = "rafaelvcaetano/melonDS-android"
+asset = "prod-release\\.apk$"
+
+[flycast]
+pkg = "com.flycast.emulator"
+esde = ["emulators", "Flycast"]
+gh = "flyinghead/flycast"
+asset = "\\.apk$"
+
+[azahar]
+pkg = "org.azahar_emu.azahar"
+esde = ["emulators", "Azahar"]
+gh = "azahar-emu/azahar"
+asset = "vanilla.*\\.apk$"
+
+[moonlight]
+pkg = "com.limelight"
+gh = "moonlight-stream/moonlight-android"
+asset = "nonRoot-release\\.apk$"
+esde = ["androidapps", "Moonlight"]
+
+[momiji]
+pkg = "io.github.yazanj082.momiji"
+fdroid = true
+esde = ["androidapps", "Momiji (PS5 Remote Play)"]
+
+[chiaki]
+pkg = "com.metallic.chiaki"
+fdroid = true
+esde = ["androidapps", "Chiaki (PlayStation Remote Play)"]
+
+[tailscale]
+pkg = "com.tailscale.ipn"
+fdroid = true
+
+[gamenative]
+pkg = "app.gamenative"
+gh = "utkarshdalal/GameNative"
+asset = "^gamenative-v[0-9.]+\\.apk$"
+esde = ["androidapps", "GameNative (Steam)"]
+
+[materialfiles]
+pkg = "me.zhanghai.android.files"
+gh = "zhanghai/MaterialFiles"
+asset = "universal\\.apk$"
+
+[localsend]
+pkg = "org.localsend.localsend_app"
+gh = "localsend/localsend"
+asset = "android-arm64v8\\.apk$"
+
+[firefox]
+pkg = "org.mozilla.fennec_fdroid"
+fdroid = true
