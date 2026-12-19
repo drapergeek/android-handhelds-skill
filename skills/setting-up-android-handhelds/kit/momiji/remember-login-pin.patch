@@ -1,8 +1,8 @@
 diff --git a/android/app/src/main/java/com/metallic/chiaki/common/Preferences.kt b/android/app/src/main/java/com/metallic/chiaki/common/Preferences.kt
-index 45a20a91..4eb091af 100644
+index 7da9e9e7..d5939bb1 100644
 --- a/android/app/src/main/java/com/metallic/chiaki/common/Preferences.kt
 +++ b/android/app/src/main/java/com/metallic/chiaki/common/Preferences.kt
-@@ -200,6 +200,11 @@ class Preferences(context: Context)
+@@ -205,6 +205,11 @@ class Preferences(context: Context)
  		set(value) { sharedPreferences.edit().putInt(sharpnessIntensityKey, (value * 100f).toInt()).apply() }
  
  
@@ -15,7 +15,7 @@ index 45a20a91..4eb091af 100644
  	var resolution
  		get() = sharedPreferences.getString(resolutionKey, resolutionDefault.value)?.let { value ->
 diff --git a/android/app/src/main/java/com/metallic/chiaki/stream/StreamActivity.kt b/android/app/src/main/java/com/metallic/chiaki/stream/StreamActivity.kt
-index e1620f62..0914e9dd 100644
+index 04a16ad9..c20c70bf 100644
 --- a/android/app/src/main/java/com/metallic/chiaki/stream/StreamActivity.kt
 +++ b/android/app/src/main/java/com/metallic/chiaki/stream/StreamActivity.kt
 @@ -22,6 +22,7 @@ import android.text.style.RelativeSizeSpan
@@ -26,7 +26,7 @@ index e1620f62..0914e9dd 100644
  import android.widget.EditText
  import androidx.appcompat.app.AlertDialog
  import androidx.annotation.RequiresApi
-@@ -1138,12 +1139,25 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
+@@ -1143,12 +1144,25 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
  
  			is StreamStateLoginPinRequest ->
  			{
@@ -53,7 +53,7 @@ index e1620f62..0914e9dd 100644
  
  					val dialog = MaterialAlertDialogBuilder(this)
  						.setMessage(
-@@ -1154,7 +1168,9 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
+@@ -1159,7 +1173,9 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
  						.setView(view)
  						.setPositiveButton(R.string.action_login_pin_connect) { _, _ ->
  							dialog = null
@@ -102,7 +102,7 @@ index 2dfff05e..58319808 100644
  </LinearLayout>
 \ No newline at end of file
 diff --git a/android/app/src/main/res/values/strings.xml b/android/app/src/main/res/values/strings.xml
-index cfff2e60..f06e6319 100644
+index 0838e359..ec7995d3 100644
 --- a/android/app/src/main/res/values/strings.xml
 +++ b/android/app/src/main/res/values/strings.xml
 @@ -46,6 +46,7 @@

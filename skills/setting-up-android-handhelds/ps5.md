@@ -20,13 +20,13 @@
 | Symptom | Fix |
 |---|---|
 | Login PIN asked on every connect | That's the PS5 profile's login passcode. Remove it on the PS5, or build the patched Momiji with Remember PIN (below) |
-| No vibration on a built-in controller | Built-in pads (Retroid, others) show up as *external* controllers with no motor, so rumble goes nowhere. Build the patched Momiji and turn on Settings > Rumble on This Device |
+| No vibration on a built-in controller | Built-in pads (Retroid, others) show up as *external* controllers with no motor, so rumble goes nowhere. Momiji 1.1.9+: Settings > Rumble > Rumble on This Device. If F-Droid still has an older version, install `momiji-<ver>.apk` from the GitHub release instead (it may be signed differently, so uninstall the F-Droid build first; Settings > Export keeps registrations) |
 | Remote Play away from home via PSN fails | Sony requires a passkey/QR sign-in that needs Play services. Use Tailscale + the PS5's IP instead |
 | On-screen controls cover the game | Swipe from the edge in-stream > turn off On-Screen Controls |
 
-## Patched Momiji (optional, until upstream merges)
-`kit/momiji/`: `rumble-device-fallback.patch` (upstream PR: github.com/yazanj082/momiji/pull/5), `remember-login-pin.patch`, a Dockerfile, and `build.sh`.
-1. `git clone --recursive https://github.com/yazanj082/momiji kit/momiji/src`, check out the latest release tag, then `git -C src apply ../<patch>` for each patch.
+## Patched Momiji: Remember PIN (optional, until upstream merges)
+`kit/momiji/`: `remember-login-pin.patch` (adds a "Remember PIN on this device" checkbox to the login PIN dialog), a Dockerfile, and `build.sh`. Check first whether a Momiji release already has it; if so, skip all of this.
+1. `git clone --recursive https://github.com/yazanj082/momiji kit/momiji/src`, check out the latest release tag, then `git -C kit/momiji/src apply ../remember-login-pin.patch`.
 2. `docker build -t momiji-build kit/momiji` (one time), create a keystore with `keytool -genkeypair`, and put `chiakiKeystore`, `chiakiKeystorePW`, `chiakiKeyAlias`, `chiakiKeyPW` and `sdk.dir=/opt/android-sdk` in `src/android/local.properties`.
 3. Run `kit/momiji/build.sh`. The APK is in `src/android/app/build/outputs/apk/fdroid/release/`.
-4. Self-signed: uninstall the F-Droid build first (Settings > Export keeps registrations), and reuse the same keystore for every update. F-Droid updates won't apply to it. Check whether upstream has merged the patches before building.
+4. Self-signed: uninstall the F-Droid build first (Settings > Export keeps registrations). Keep the keystore somewhere durable and back it up: every later update must be signed with it, or the user has to uninstall again. F-Droid updates won't apply to it.

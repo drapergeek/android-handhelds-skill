@@ -25,7 +25,7 @@ Ask all of these before touching the device. Put the recommended option first wi
 9. **Button layout**: the device default / Xbox style (A bottom). Only offer it if the device has a system setting for it (Retroid: `flip_button_layout`). Never also flip it in a launcher; that double-swaps.
 10. **RetroArch hotkeys**: Select-based (Recommended: Select+R1 save, Select+L1 load, Select+D-pad slot, Select+L2 screenshot, Select+R2 fast forward, Select+Start quit, L3+R3 menu) / RetroArch defaults.
 11. **Where are your games?** A local folder or `host:/path` over ssh.
-12. **PS5 app** (if chosen): Momiji (Recommended, see `ps5.md`) / Chiaki. If their device's built-in pad can't vibrate, or they want Remember PIN, offer the patched Momiji. It needs Docker on the computer; without Docker, install the stock build.
+12. **PS5 app** (if chosen): Momiji (Recommended, see `ps5.md`) / Chiaki. If their device's built-in pad can't vibrate, stock Momiji 1.1.9+ handles it (Rumble on This Device). If their PS5 profile has a login passcode, offer the patched Momiji with Remember PIN. It needs Docker on the computer; without Docker, install the stock build.
 13. **Printable cheat sheet?** Yes, play page only / yes, plus the "Tinker Zone" back page / no.
 14. **Lock to landscape and dark mode?** Yes (Recommended) / no.
 
